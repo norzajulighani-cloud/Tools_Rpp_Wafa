@@ -72,6 +72,10 @@
                     <label>Logo Wafa</label>
                     <input type="file" id="logo-input" accept="image/*">
                 </div>
+                <div class="form-group mt-4">
+                    <label>Judul RPP</label>
+                    <textarea id="input-judul-rpp" class="sync-input auto-resize" data-target="out-judul-rpp" rows="1"></textarea>
+                </div>
                 <div class="grid-2 mt-4">
                     <div class="form-group">
                         <label>Buku</label>
@@ -277,7 +281,7 @@
     <template id="paper-template">
         <div class="paper f4">
             <div class="rpp-header">
-                <h2>Rencana Pelaksanaan Pembelajaran (RPP) Wafa Buku Tilawah 3</h2>
+                <h2 class="sync-output editable out-judul-rpp" contenteditable="true"></h2>
             </div>
             
             <div class="rpp-meta-container">

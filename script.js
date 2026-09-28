@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Default template data
     const createDefaultData = (title = "Dokumen Baru") => ({
         title: title,
+        "judul-rpp": "Rencana Pelaksanaan Pembelajaran (RPP) Wafa Buku Tilawah 3",
         logo: defaultLogo,
         buku: "Tilawah Wafa ...",
         pertemuan: "1",
@@ -47,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Keys of fields to bind
     const syncKeys = [
-        "buku", "pertemuan", "aspek", "kelas", "materi", "semester", "indikator", "waktu-total",
+        "judul-rpp", "buku", "pertemuan", "aspek", "kelas", "materi", "semester", "indikator", "waktu-total",
         "p1-keg", "p1-sarana", "p1-waktu",
         "p2-keg", "p2-sarana", "p2-waktu",
         "p3-keg", "p3-sarana", "p3-waktu",
@@ -115,6 +116,16 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('rpp_projects', JSON.stringify(projects));
         localStorage.setItem('rpp_active_project_id', activeProjectId);
     }
+
+    // --- Migration: Ensure 'judul-rpp' exists for backward compatibility ---
+    let needsSave = false;
+    Object.values(docs).forEach(doc => {
+        if (!doc['judul-rpp']) {
+            doc['judul-rpp'] = "Rencana Pelaksanaan Pembelajaran (RPP) Wafa Buku Tilawah 3";
+            needsSave = true;
+        }
+    });
+    if (needsSave) saveState();
 
     // --- Auto Resize Textarea ---
     function resizeTextarea(el) {
